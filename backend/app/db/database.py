@@ -2,26 +2,33 @@
 from sqlalchemy import create_engine
 from sqlalchemy.orm import declarative_base, sessionmaker
 
-# SQLite database configuration
-DATABASE_URL = "sqlite:///./roadguard.db"
+from app.core.config import settings
 
-# Create database engine
-engine = create_engine(
-    DATABASE_URL,
-    connect_args={"check_same_thread": False}
+
+DATABASE_URL = settings.DATABASE_URL
+
+# SQLite requires a special connection argument.
+connect_args = (
+    {"check_same_thread": False}
+    if DATABASE_URL.startswith("sqlite")
+    else {}
 )
 
-# Create database base class
+engine = create_engine(
+    DATABASE_URL,
+    connect_args=connect_args,
+    pool_pre_ping=True
+)
+
 Base = declarative_base()
 
-# Create database session
 SessionLocal = sessionmaker(
     autocommit=False,
     autoflush=False,
     bind=engine
 )
 
-# Database connection dependency
+
 def get_db():
     db = SessionLocal()
     try:
