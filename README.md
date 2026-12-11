@@ -151,4 +151,24 @@ Location access requires user permission. Accident hotspot visualization depends
 
 ## Disclaimer
 
-RoadGuard AI is an educational and analytical project. Statistical results and forecasts are informational and should not replace official accident reports, emergency services or verified traffic information.
+RoadGuard AI is an educational and analytical project. Statistical results and forecasts are informational and should not replace official accident reports, emergency services or verified traffic information.## Application Screenshots
+
+Screenshots of the RoadGuard AI application will be added here.
+
+Planned application views:
+
+- Home Page
+- User Dashboard
+- Accident Analytics and ML Forecasting
+- Accident Hotspots
+- Accident Reports
+
+## Project Status
+
+RoadGuard AI is an actively developed project. Features and improvements are being added and tested progressively.
+
+## Author
+
+Developed as a B.Tech Artificial Intelligence and Data Science project.
+
+GitHub: https://github.com/radheshkhandke1-max
