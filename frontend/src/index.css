@@ -1,0 +1,63 @@
+
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", sans-serif;
+
+  --color-brand-950: #10213d;
+  --color-brand-900: #17345c;
+  --color-brand-800: #1e4778;
+  --color-brand-600: #2563eb;
+  --color-brand-500: #3b82f6;
+
+  --color-accent-500: #06b6d4;
+
+  --color-surface: #ffffff;
+  --color-background: #f5f8fc;
+  --color-text-primary: #172b4d;
+  --color-text-secondary: #64748b;
+
+  --color-danger: #dc2626;
+  --color-warning: #f59e0b;
+  --color-success: #16a34a;
+}
+
+:root {
+  font-family: "Inter", sans-serif;
+  color: #172b4d;
+  background: #f5f8fc;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  min-height: 100%;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+  font-family: "Inter", sans-serif;
+  background: #f5f8fc;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+img {
+  max-width: 100%;
+}

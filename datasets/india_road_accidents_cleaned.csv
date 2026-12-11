@@ -1,0 +1,186 @@
+﻿State,Year,Accidents,Ranking
+Andhra Pradesh,2020,19509,7
+Andhra Pradesh,2021,21556,7
+Andhra Pradesh,2022,21249,9
+Andhra Pradesh,2023,19949,9
+Andhra Pradesh,2024,19557,9
+Arunachal Pradesh,2020,134,32
+Arunachal Pradesh,2021,283,28
+Arunachal Pradesh,2022,227,31
+Arunachal Pradesh,2023,287,29
+Arunachal Pradesh,2024,277,27
+Assam,2020,6595,16
+Assam,2021,7411,16
+Assam,2022,7023,16
+Assam,2023,7421,16
+Assam,2024,7848,16
+Bihar,2020,8639,15
+Bihar,2021,9553,15
+Bihar,2022,10801,14
+Bihar,2023,11014,14
+Bihar,2024,11610,14
+Chhattisgarh,2020,11656,11
+Chhattisgarh,2021,12375,11
+Chhattisgarh,2022,13279,12
+Chhattisgarh,2023,13468,12
+Chhattisgarh,2024,14857,11
+Goa,2020,2375,21
+Goa,2021,2849,21
+Goa,2022,3011,21
+Goa,2023,2846,21
+Goa,2024,2682,21
+Gujarat,2020,13398,10
+Gujarat,2021,15186,10
+Gujarat,2022,15751,10
+Gujarat,2023,16349,10
+Gujarat,2024,15588,10
+Haryana,2020,9431,14
+Haryana,2021,9933,14
+Haryana,2022,10429,15
+Haryana,2023,10463,15
+Haryana,2024,9806,15
+Himachal Pradesh,2020,2239,22
+Himachal Pradesh,2021,2404,22
+Himachal Pradesh,2022,2597,22
+Himachal Pradesh,2023,2253,22
+Himachal Pradesh,2024,2156,22
+Jharkhand,2020,4405,19
+Jharkhand,2021,4728,19
+Jharkhand,2022,5175,20
+Jharkhand,2023,5315,20
+Jharkhand,2024,5196,20
+Karnataka,2020,34178,4
+Karnataka,2021,34647,4
+Karnataka,2022,39762,5
+Karnataka,2023,43440,5
+Karnataka,2024,43062,5
+Kerala,2020,27877,5
+Kerala,2021,33296,5
+Kerala,2022,43910,3
+Kerala,2023,48091,3
+Kerala,2024,48834,
+Madhya Pradesh,2020,45266,2
+Madhya Pradesh,2021,48877,2
+Madhya Pradesh,2022,54432,2
+Madhya Pradesh,2023,55327,2
+Madhya Pradesh,2024,56669,2
+Maharashtra,2020,24971,6
+Maharashtra,2021,29477,6
+Maharashtra,2022,33383,6
+Maharashtra,2023,35243,6
+Maharashtra,2024,36118,6
+Manipur,2020,432,27
+Manipur,2021,366,27
+Manipur,2022,508,26
+Manipur,2023,398,26
+Manipur,2024,299,26
+Meghalaya,2020,214,28
+Meghalaya,2021,245,29
+Meghalaya,2022,246,29
+Meghalaya,2023,223,30
+Meghalaya,2024,269,28
+Mizoram,2020,53,34
+Mizoram,2021,69,35
+Mizoram,2022,133,35
+Mizoram,2023,106,35
+Mizoram,2024,118,35
+Nagaland,2020,500,25
+Nagaland,2021,746,25
+Nagaland,2022,489,27
+Nagaland,2023,303,27
+Nagaland,2024,129,34
+Odisha,2020,9817,13
+Odisha,2021,10983,13
+Odisha,2022,11663,13
+Odisha,2023,11992,13
+Odisha,2024,12375,13
+Punjab,2020,5203,17
+Punjab,2021,5871,17
+Punjab,2022,6138,17
+Punjab,2023,6269,18
+Punjab,2024,6063,17
+Rajasthan,2020,19114,9
+Rajasthan,2021,20951,9
+Rajasthan,2022,23614,7
+Rajasthan,2023,24694,7
+Rajasthan,2024,24838,8
+Sikkim,2020,138,31
+Sikkim,2021,155,32
+Sikkim,2022,211,32
+Sikkim,2023,182,31
+Sikkim,2024,149,32
+Tamil Nadu,2020,49844,1
+Tamil Nadu,2021,55682,1
+Tamil Nadu,2022,64105,1
+Tamil Nadu,2023,67213,1
+Tamil Nadu,2024,67526,
+Telangana,2020,19172,8
+Telangana,2021,21315,8
+Telangana,2022,21619,8
+Telangana,2023,22903,8
+Telangana,2024,25986,7
+Tripura,2020,466,26
+Tripura,2021,479,26
+Tripura,2022,575,25
+Tripura,2023,577,25
+Tripura,2024,578,25
+Uttarakhand,2020,1041,23
+Uttarakhand,2021,1405,23
+Uttarakhand,2022,1674,23
+Uttarakhand,2023,1691,23
+Uttarakhand,2024,1747,23
+Uttar Pradesh,2020,34243,3
+Uttar Pradesh,2021,37729,3
+Uttar Pradesh,2022,41746,4
+Uttar Pradesh,2023,44534,4
+Uttar Pradesh,2024,46052,4
+West Bengal,2020,10863,12
+West Bengal,2021,11937,12
+West Bengal,2022,13686,11
+West Bengal,2023,13795,11
+West Bengal,2024,13702,12
+Andaman & Nicobar Islands,2020,141,30
+Andaman & Nicobar Islands,2021,115,34
+Andaman & Nicobar Islands,2022,141,34
+Andaman & Nicobar Islands,2023,143,34
+Andaman & Nicobar Islands,2024,135,33
+Chandigarh,2020,159,29
+Chandigarh,2021,208,31
+Chandigarh,2022,237,30
+Chandigarh,2023,182,31
+Chandigarh,2024,169,30
+Dadra & Nagar Haveli and Daman & Diu,2020,100,33
+Dadra & Nagar Haveli and Daman & Diu,2021,140,33
+Dadra & Nagar Haveli and Daman & Diu,2022,196,33
+Dadra & Nagar Haveli and Daman & Diu,2023,182,31
+Dadra & Nagar Haveli and Daman & Diu,2024,152,31
+Delhi,2020,4178,20
+Delhi,2021,4720,20
+Delhi,2022,5652,19
+Delhi,2023,5834,19
+Delhi,2024,5657,19
+J & K #,2020,4860,18
+J & K #,2021,5452,18
+J & K #,2022,6092,18
+J & K #,2023,6298,17
+J & K #,2024,5808,18
+Ladakh,2020,,
+Ladakh,2021,236,
+Ladakh,2022,374,28
+Ladakh,2023,289,28
+Ladakh,2024,264,29
+Lakshadweep,2020,1,35
+Lakshadweep,2021,4,36
+Lakshadweep,2022,3,36
+Lakshadweep,2023,1,36
+Lakshadweep,2024,0,36
+Puducherry,2020,969,24
+Puducherry,2021,1049,24
+Puducherry,2022,1181,24
+Puducherry,2023,1308,24
+Puducherry,2024,1431,24
+All India,2020,372181,
+All India,2021,412432,
+All India,2022,461312,
+All India,2023,480583,
+All India,2024,487707,
