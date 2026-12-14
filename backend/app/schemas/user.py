@@ -49,6 +49,7 @@ class UserResponse(BaseModel):
     email: EmailStr
     mobile_number: Optional[str] = None
     is_active: bool
+    is_admin: bool = False
 
     model_config = ConfigDict(
         from_attributes=True

@@ -12,7 +12,6 @@ export function saveToken(token, remember = false) {
   storage.setItem("roadguard_token", token);
 }
 
-// Compatibility with AuthContext.jsx
 export const saveAuthToken = saveToken;
 
 export function getToken() {
@@ -27,19 +26,31 @@ export function logoutUser() {
   sessionStorage.removeItem("roadguard_token");
 }
 
-// Compatibility with AuthContext.jsx
 export const clearAuthToken = logoutUser;
+
 
 // ---------------- COMMON API HANDLER ----------------
 
 async function apiRequest(endpoint, options = {}) {
   const token = getToken();
 
+  const isFormData =
+    typeof FormData !== "undefined" &&
+    options.body instanceof FormData;
+
   const headers = {
-    ...(options.body ? { "Content-Type": "application/json" } : {}),
+    ...(options.body && !isFormData
+      ? { "Content-Type": "application/json" }
+      : {}),
     ...(token ? { Authorization: `Bearer ${token}` } : {}),
     ...options.headers,
   };
+
+  // Let the browser set the multipart boundary for FormData.
+  if (isFormData) {
+    delete headers["Content-Type"];
+    delete headers["content-type"];
+  }
 
   const response = await fetch(`${API_BASE_URL}${endpoint}`, {
     ...options,
@@ -61,9 +72,9 @@ async function apiRequest(endpoint, options = {}) {
   return data;
 }
 
+
 // ---------------- AUTHENTICATION ----------------
 
-// Register user
 export function registerUser(userData) {
   return apiRequest("/users/register", {
     method: "POST",
@@ -71,10 +82,6 @@ export function registerUser(userData) {
   });
 }
 
-// Login user
-// Supports both:
-// loginUser({ email, password }, remember)
-// loginUser(email, password, remember)
 export async function loginUser(
   credentials,
   passwordOrRemember = false,
@@ -106,18 +113,17 @@ export async function loginUser(
   return data;
 }
 
-// Get logged-in user
 export function getCurrentUser() {
   return apiRequest("/users/me");
 }
 
-// Change password
 export function changePassword(passwordData) {
   return apiRequest("/auth/change-password", {
     method: "POST",
     body: JSON.stringify(passwordData),
   });
 }
+
 
 // ---------------- ACCIDENT ANALYTICS ----------------
 
@@ -139,19 +145,17 @@ export function getAccidentHotspots(minAccidents = 2) {
   );
 }
 
+
 // ---------------- ACCIDENT RECORDS ----------------
 
-// Get all accident records
 export function getAccidents() {
   return apiRequest("/accidents/");
 }
 
-// Get one accident record
 export function getAccidentById(accidentId) {
   return apiRequest(`/accidents/${accidentId}`);
 }
 
-// Create accident record
 export function createAccident(accidentData) {
   return apiRequest("/accidents/", {
     method: "POST",
@@ -159,7 +163,6 @@ export function createAccident(accidentData) {
   });
 }
 
-// Update accident record
 export function updateAccident(accidentId, accidentData) {
   return apiRequest(`/accidents/${accidentId}`, {
     method: "PUT",
@@ -167,12 +170,12 @@ export function updateAccident(accidentId, accidentData) {
   });
 }
 
-// Delete accident record
 export function deleteAccident(accidentId) {
   return apiRequest(`/accidents/${accidentId}`, {
     method: "DELETE",
   });
 }
+
 
 // ---------------- BACKEND HEALTH ----------------
 
@@ -180,26 +183,164 @@ export function getBackendHealth() {
   return apiRequest("/api/health");
 }
 
+
 // ---------------- INDIA ROAD ACCIDENT STATISTICS ----------------
 
-// Get overall MoRTH statistics
 export function getIndiaStatisticsOverview() {
   return apiRequest("/statistics/overview");
 }
 
-// Get accident totals for each year
 export function getIndiaAccidentsByYear() {
   return apiRequest("/statistics/by-year");
 }
 
-// Get state-wise accident statistics
 export function getIndiaAccidentsByState(year = 2024) {
   return apiRequest(`/statistics/by-state?year=${year}`);
 }
 
-// Get top accident-prone states
 export function getTopAccidentStates(year = 2024, limit = 10) {
   return apiRequest(
     `/statistics/top-states?year=${year}&limit=${limit}`
   );
+}
+
+
+// ---------------- LIVE JOURNEY TRACKING ----------------
+
+export function startJourney(journeyData) {
+  return apiRequest("/journeys/", {
+    method: "POST",
+    body: JSON.stringify(journeyData),
+  });
+}
+
+export function getMyJourneys(skip = 0, limit = 50) {
+  return apiRequest(`/journeys/?skip=${skip}&limit=${limit}`);
+}
+
+export function getJourney(journeyId) {
+  return apiRequest(`/journeys/${journeyId}`);
+}
+
+export function recordJourneyPoint(journeyId, pointData) {
+  return apiRequest(`/journeys/${journeyId}/points`, {
+    method: "POST",
+    body: JSON.stringify(pointData),
+  });
+}
+
+export function getJourneyPoints(journeyId) {
+  return apiRequest(`/journeys/${journeyId}/points`);
+}
+
+export function updateJourney(journeyId, status) {
+  return apiRequest(`/journeys/${journeyId}`, {
+    method: "PATCH",
+    body: JSON.stringify({ status }),
+  });
+}
+
+
+// ---------------- ROAD HAZARD REPORTING ----------------
+
+// Submit a new hazard report.
+// reportData must be FormData.
+export function createHazardReport(reportData) {
+  return apiRequest("/hazard-reports/", {
+    method: "POST",
+    body: reportData,
+  });
+}
+
+// Get all non-rejected hazard reports for the map.
+export function getHazardReports(skip = 0, limit = 100) {
+  return apiRequest(
+    `/hazard-reports/?skip=${skip}&limit=${limit}`
+  );
+}
+
+// Get reports submitted by the logged-in user.
+export function getMyHazardReports(skip = 0, limit = 50) {
+  return apiRequest(
+    `/hazard-reports/mine?skip=${skip}&limit=${limit}`
+  );
+}
+
+// Administrator-only report status update.
+export function updateHazardReportStatus(reportId, status) {
+  return apiRequest(
+    `/hazard-reports/${reportId}/status`,
+    {
+      method: "PATCH",
+      body: JSON.stringify({ status }),
+    }
+  );
+}
+
+// ---------------- ROADGUARD SIGHTLINE - INTERSECTIONS ----------------
+
+// Get active intersections. Optional search filters by name, road or location.
+export function getIntersections(search = "") {
+  const query = search.trim()
+    ? `?search=${encodeURIComponent(search.trim())}`
+    : "";
+
+  return apiRequest(`/sightline/intersections/${query}`);
+}
+
+// Register an intersection. Administrator permission is checked by the backend.
+export function createIntersection(intersectionData) {
+  return apiRequest("/sightline/intersections/", {
+    method: "POST",
+    body: JSON.stringify(intersectionData),
+  });
+}
+
+// Update an existing intersection.
+export function updateIntersection(intersectionId, intersectionData) {
+  return apiRequest(`/sightline/intersections/${intersectionId}`, {
+    method: "PATCH",
+    body: JSON.stringify(intersectionData),
+  });
+}
+
+// Deactivate an intersection without deleting its database record.
+export function deactivateIntersection(intersectionId) {
+  return apiRequest(`/sightline/intersections/${intersectionId}`, {
+    method: "DELETE",
+  });
+}
+
+// ---------------- ROADGUARD SIGHTLINE - CCTV CAMERAS ----------------
+
+// Get all active cameras, optionally filtered by intersection.
+export function getCameras(intersectionId = null) {
+  const query = intersectionId
+    ? `?intersection_id=${encodeURIComponent(intersectionId)}`
+    : "";
+
+  return apiRequest(`/sightline/cameras/${query}`);
+}
+
+// Register a new camera. Backend enforces administrator access.
+export function createCamera(cameraData) {
+  return apiRequest("/sightline/cameras/", {
+    method: "POST",
+    body: JSON.stringify(cameraData),
+  });
+}
+
+// Update camera information and authorisation status.
+export function updateCamera(cameraId, cameraData) {
+  return apiRequest(`/sightline/cameras/${cameraId}`, {
+    method: "PATCH",
+    body: JSON.stringify(cameraData),
+  });
+}
+
+// Deactivate a camera without deleting its database record.
+export function deactivateCamera(cameraId) {
+  return apiRequest(`/sightline/cameras/${cameraId}`, {
+    method: "DELETE",
+  });
 }

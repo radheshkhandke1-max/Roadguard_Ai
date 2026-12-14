@@ -1,6 +1,7 @@
 
 from sqlalchemy import Column, Integer, String, Boolean, DateTime
 from datetime import datetime
+
 from app.db.database import Base
 
 
@@ -18,10 +19,27 @@ class User(Base):
         nullable=False
     )
 
-    mobile_number = Column(String(15), unique=True, nullable=True)
+    mobile_number = Column(
+        String(15),
+        unique=True,
+        nullable=True
+    )
 
-    hashed_password = Column(String(255), nullable=False)
+    hashed_password = Column(
+        String(255),
+        nullable=False
+    )
 
     is_active = Column(Boolean, default=True)
 
-    created_at = Column(DateTime, default=datetime.utcnow)
+    # RoadGuard administrator permission
+    is_admin = Column(
+        Boolean,
+        default=False,
+        nullable=False
+    )
+
+    created_at = Column(
+        DateTime,
+        default=datetime.utcnow
+    )

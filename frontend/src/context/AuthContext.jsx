@@ -10,7 +10,6 @@ import {
 import {
   loginUser,
   getCurrentUser,
-  saveAuthToken,
   clearAuthToken,
 } from "../services/api";
 
@@ -20,7 +19,7 @@ export function AuthProvider({ children }) {
   const [user, setUser] = useState(null);
   const [loading, setLoading] = useState(true);
 
-  // Check whether an existing login session is valid
+  // Restore an existing login session after refresh.
   useEffect(() => {
     let active = true;
 
@@ -39,7 +38,7 @@ export function AuthProvider({ children }) {
         if (active) {
           setUser(profile);
         }
-      } catch {
+      } catch (error) {
         clearAuthToken();
 
         if (active) {
@@ -59,11 +58,15 @@ export function AuthProvider({ children }) {
     };
   }, []);
 
-  // Login and retrieve the user's profile
+  // Login and load the logged-in user's profile.
   const login = useCallback(async (email, password, remember) => {
-    const tokenResponse = await loginUser(email, password);
-
-    saveAuthToken(tokenResponse.access_token, remember);
+    await loginUser(
+      {
+        email,
+        password,
+      },
+      remember
+    );
 
     try {
       const profile = await getCurrentUser();
@@ -71,11 +74,12 @@ export function AuthProvider({ children }) {
       return profile;
     } catch (error) {
       clearAuthToken();
+      setUser(null);
       throw error;
     }
   }, []);
 
-  // Logout
+  // Clear the current login session.
   const logout = useCallback(() => {
     clearAuthToken();
     setUser(null);

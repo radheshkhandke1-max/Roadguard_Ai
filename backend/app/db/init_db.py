@@ -1,18 +1,31 @@
 
 from app.db.database import Base, engine
 
-# Import models before creating tables
-from app.models import User, Accident, Report
+# Import all models before creating tables
+from app.models import (
+    User,
+    Accident,
+    Report,
+    AccidentStatistics,
+    Journey,
+    JourneyPoint,
+    HazardReport,
+    Intersection,
+    Camera,
+    StreamConfig,
+)
 
 
 def initialize_database():
+    # Creates missing tables only.
+    # Existing tables and records are preserved.
     Base.metadata.create_all(bind=engine)
 
     print("RoadGuard AI database initialized successfully!")
-    print("Database tables created:")
-    print("- users")
-    print("- accidents")
-    print("- reports")
+    print("Available database tables:")
+
+    for table_name in sorted(Base.metadata.tables.keys()):
+        print(f"- {table_name}")
 
 
 if __name__ == "__main__":

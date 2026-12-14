@@ -20,12 +20,14 @@ import {
   Menu,
   X,
   ChevronRight,
-  Bell,
-  Activity,
+  Route,
+  Flag,
+  Siren,
+  Camera,
 } from "lucide-react";
 
 import RoadGuardLogo from "./RoadGuardLogo";
-import { logoutUser } from "../../services/api";
+import { useAuth } from "../../context/AuthContext";
 
 const navigation = [
   {
@@ -38,8 +40,10 @@ const navigation = [
     title: "MONITORING",
     items: [
       { name: "Live Location", path: "/location", icon: MapPin },
+      { name: "Smart Safe Route", path: "/safe-route", icon: Route },
       { name: "Accident Hotspots", path: "/hotspots", icon: AlertTriangle },
       { name: "Accident Analytics", path: "/analytics", icon: BarChart3 },
+      { name: "RoadGuard Sightline", path: "/sightline", icon: Camera },
     ],
   },
   {
@@ -47,6 +51,8 @@ const navigation = [
     items: [
       { name: "Safety Information", path: "/safety", icon: ShieldCheck },
       { name: "Accident Reports", path: "/reports", icon: FileText },
+      { name: "Report Hazard", path: "/report-hazard", icon: Flag },
+      { name: "Emergency SOS", path: "/emergency-sos", icon: Siren },
       { name: "Add Accident", path: "/add-accident", icon: PlusCircle },
     ],
   },
@@ -64,6 +70,23 @@ export default function DashboardLayout() {
 
   const location = useLocation();
   const navigate = useNavigate();
+
+  const { user, logout } = useAuth();
+
+  const displayName =
+    user?.full_name ||
+    user?.name ||
+    user?.username ||
+    user?.email?.split("@")[0] ||
+    "User";
+
+  const userInitials = displayName
+    .trim()
+    .split(/\s+/)
+    .slice(0, 2)
+    .map((part) => part[0])
+    .join("")
+    .toUpperCase();
 
   useEffect(() => {
     setMobileOpen(false);
@@ -83,20 +106,15 @@ export default function DashboardLayout() {
     return () => window.removeEventListener("keydown", handleEscape);
   }, [mobileOpen]);
 
-  const handleLogout = async () => {
+  const handleLogout = () => {
     if (loggingOut) return;
 
     setLoggingOut(true);
 
-    try {
-      await logoutUser();
-    } catch (error) {
-      console.error("Logout error:", error);
-    } finally {
-      setMobileOpen(false);
-      navigate("/login", { replace: true });
-      setLoggingOut(false);
-    }
+    logout();
+    setMobileOpen(false);
+
+    navigate("/login", { replace: true });
   };
 
   const currentPage =
@@ -124,7 +142,6 @@ export default function DashboardLayout() {
           mobileOpen ? "translate-x-0" : "-translate-x-full"
         } lg:translate-x-0`}
       >
-
         {/* Brand */}
         <div className="flex h-[82px] items-center justify-between border-b border-white/10 px-6">
           <RoadGuardLogo light />
@@ -141,16 +158,13 @@ export default function DashboardLayout() {
 
         {/* Navigation */}
         <nav className="flex-1 space-y-7 overflow-y-auto px-4 py-7">
-
           {navigation.map((group) => (
             <div key={group.title}>
-
               <p className="mb-3 px-3 text-[10px] font-bold tracking-[2px] text-slate-400">
                 {group.title}
               </p>
 
               <div className="space-y-1.5">
-
                 {group.items.map((item) => {
                   const Icon = item.icon;
 
@@ -178,29 +192,29 @@ export default function DashboardLayout() {
                             }
                           />
 
-                          <span className="flex-1">
-                            {item.name}
-                          </span>
+                          <span className="flex-1">{item.name}</span>
 
                           {isActive && (
-                            <ChevronRight size={16} className="text-white" />
+                            <ChevronRight
+                              size={16}
+                              className="text-white"
+                            />
                           )}
                         </>
                       )}
                     </NavLink>
                   );
                 })}
-
               </div>
             </div>
           ))}
-
         </nav>
 
         {/* Safety reminder */}
         <div className="mx-4 mb-5 rounded-2xl border border-cyan-400/20 bg-cyan-400/10 p-4">
           <div className="mb-2 flex items-center gap-2">
             <ShieldCheck size={17} className="text-[#06B6D4]" />
+
             <span className="text-xs font-bold text-cyan-200">
               Safety Reminder
             </span>
@@ -223,7 +237,6 @@ export default function DashboardLayout() {
             {loggingOut ? "Logging out..." : "Logout"}
           </button>
         </div>
-
       </aside>
 
       {/* Main application */}
@@ -231,9 +244,7 @@ export default function DashboardLayout() {
 
         {/* Top navigation */}
         <header className="sticky top-0 z-30 flex h-[76px] items-center justify-between border-b border-[#E5EAF2] bg-white/95 px-4 shadow-sm backdrop-blur-md sm:px-6 lg:px-8">
-
           <div className="flex min-w-0 items-center gap-3">
-
             <button
               type="button"
               onClick={() => setMobileOpen(true)}
@@ -252,36 +263,32 @@ export default function DashboardLayout() {
                 {currentPage}
               </h2>
             </div>
-
           </div>
 
           <div className="flex items-center gap-3">
-
-            {/* System indicator */}
             <div className="hidden items-center gap-2 rounded-full border border-emerald-100 bg-emerald-50 px-3 py-2 sm:flex">
               <span className="h-2 w-2 rounded-full bg-emerald-500" />
+
               <span className="text-xs font-semibold text-emerald-700">
                 Monitoring Platform
               </span>
             </div>
 
-            {/* Profile */}
+            {/* Logged-in user profile */}
             <NavLink
               to="/profile"
               title="My Profile"
-              className="flex items-center gap-2 rounded-xl border border-[#E5EAF2] bg-white p-1.5 pr-3 transition hover:border-[#2563EB]"
+              className="flex max-w-[220px] items-center gap-2 rounded-xl border border-[#E5EAF2] bg-white p-1.5 pr-3 transition hover:border-[#2563EB]"
             >
-              <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#10213D] text-sm font-bold text-white">
-                R
+              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#10213D] text-sm font-bold text-white">
+                {userInitials || "U"}
               </span>
 
-              <span className="hidden text-xs font-bold text-[#172B4D] sm:block">
-                My Account
+              <span className="hidden truncate text-xs font-bold text-[#172B4D] sm:block">
+                {displayName}
               </span>
             </NavLink>
-
           </div>
-
         </header>
 
         {/* Page content */}

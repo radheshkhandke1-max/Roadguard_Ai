@@ -13,10 +13,11 @@ import {
   CheckCircle2,
 } from "lucide-react";
 
-import { loginUser, getCurrentUser } from "../../services/api";
+import { useAuth } from "../../context/AuthContext";
 
 export default function Login() {
   const navigate = useNavigate();
+  const { login } = useAuth();
 
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -37,12 +38,8 @@ export default function Login() {
     try {
       setLoading(true);
 
-      await loginUser(
-        { email: email.trim(), password },
-        remember
-      );
+      await login(email.trim(), password, remember);
 
-      await getCurrentUser();
       navigate("/dashboard", { replace: true });
     } catch (err) {
       setError(
@@ -58,10 +55,9 @@ export default function Login() {
   return (
     <main className="min-h-screen bg-white lg:grid lg:grid-cols-2">
 
-      {/* LEFT PANEL - REAL HIGHWAY IMAGE */}
+      {/* LEFT PANEL - HIGHWAY IMAGE */}
       <section className="relative hidden min-h-screen overflow-hidden lg:flex lg:flex-col lg:justify-between">
 
-        {/* Real local photograph */}
         <div
           className="absolute inset-0 bg-cover bg-center"
           style={{
@@ -69,10 +65,8 @@ export default function Login() {
           }}
         />
 
-        {/* Natural dark fade near the text area only */}
         <div className="absolute inset-0 bg-gradient-to-b from-black/25 via-transparent via-40% to-black/75" />
 
-        {/* Subtle side fade for text contrast */}
         <div className="absolute inset-0 bg-gradient-to-r from-black/20 via-transparent to-transparent" />
 
         {/* BRAND */}
@@ -86,6 +80,7 @@ export default function Login() {
               <h1 className="text-2xl font-extrabold tracking-tight text-white drop-shadow-lg">
                 RoadGuard <span className="text-cyan-300">AI</span>
               </h1>
+
               <p className="mt-0.5 text-[10px] font-bold tracking-[0.24em] text-white drop-shadow-md">
                 INTELLIGENT ROAD SAFETY
               </p>
@@ -93,11 +88,12 @@ export default function Login() {
           </Link>
         </div>
 
-        {/* HERO TEXT DIRECTLY OVER THE IMAGE */}
+        {/* HERO TEXT */}
         <div className="relative z-10 mx-12 mb-12 max-w-2xl xl:mx-16 xl:mb-16">
 
           <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-white/40 bg-black/35 px-4 py-2.5 shadow-lg backdrop-blur-md">
             <span className="h-2 w-2 rounded-full bg-cyan-300 shadow-[0_0_10px_rgba(103,232,249,0.9)]" />
+
             <span className="text-xs font-bold uppercase tracking-[0.16em] text-white">
               Smarter Roads. Safer Journeys.
             </span>
@@ -125,6 +121,7 @@ export default function Login() {
               <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-cyan-300 text-slate-950 shadow-md">
                 <MapPin className="h-5 w-5" />
               </div>
+
               <div>
                 <p className="text-sm font-bold text-white drop-shadow-md">
                   Live Location
@@ -139,6 +136,7 @@ export default function Login() {
               <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-cyan-300 text-slate-950 shadow-md">
                 <Activity className="h-5 w-5" />
               </div>
+
               <div>
                 <p className="text-sm font-bold text-white drop-shadow-md">
                   Safety Analytics
@@ -175,6 +173,7 @@ export default function Login() {
               <h1 className="text-xl font-bold text-slate-900">
                 RoadGuard <span className="text-blue-700">AI</span>
               </h1>
+
               <p className="text-xs tracking-wider text-slate-500">
                 INTELLIGENT ROAD SAFETY
               </p>
@@ -318,7 +317,7 @@ export default function Login() {
               to="/"
               className="text-sm font-medium text-slate-500 transition hover:text-blue-700"
             >
-              ← Back to Home
+              ← Back to home
             </Link>
           </div>
 
