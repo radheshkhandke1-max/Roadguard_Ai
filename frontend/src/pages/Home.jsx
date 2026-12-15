@@ -14,7 +14,7 @@ import {
   LocateFixed
 } from "lucide-react";
 
-import Navbar from "../components/layout/Navbar";
+import Navbar from "../components/layout/NAvbar";
 
 export default function Home() {
   const features = [
@@ -76,7 +76,6 @@ export default function Home() {
       {/* HERO SECTION */}
       <section className="relative overflow-hidden bg-slate-50">
         <div className="mx-auto grid max-w-7xl items-center gap-12 px-5 py-20 lg:grid-cols-2 lg:px-8 lg:py-28">
-
           <div className="relative z-10">
             <div className="mb-7 inline-flex items-center gap-2 rounded-full border border-blue-100 bg-white px-4 py-2 shadow-sm">
               <span className="h-2 w-2 rounded-full bg-cyan-500"></span>
@@ -182,7 +181,6 @@ export default function Home() {
               </div>
             </div>
           </div>
-
         </div>
       </section>
 
@@ -211,7 +209,9 @@ export default function Home() {
                   key={index}
                   className="group rounded-2xl border border-slate-200 bg-white p-7 transition duration-300 hover:-translate-y-2 hover:border-blue-200 hover:shadow-xl hover:shadow-blue-900/5"
                 >
-                  <div className={`mb-6 flex h-14 w-14 items-center justify-center rounded-2xl ${feature.color}`}>
+                  <div
+                    className={`mb-6 flex h-14 w-14 items-center justify-center rounded-2xl ${feature.color}`}
+                  >
                     <Icon size={27} />
                   </div>
 
@@ -240,7 +240,6 @@ export default function Home() {
       {/* ABOUT */}
       <section id="about" className="bg-slate-50 px-5 py-24 lg:px-8">
         <div className="mx-auto grid max-w-7xl items-center gap-14 lg:grid-cols-2">
-
           <div>
             <span className="text-xs font-bold uppercase tracking-[3px] text-blue-700">
               About RoadGuard AI
@@ -308,7 +307,6 @@ export default function Home() {
               </p>
             </div>
           </div>
-
         </div>
       </section>
 
